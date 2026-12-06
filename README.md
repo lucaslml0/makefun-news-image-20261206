@@ -1,8 +1,14 @@
+[![make.fun · news-image-20261206](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+[![rank](https://make.fun/badge/news-image-20261206/lucaslml0/makefun-news-image-20261206/rank.svg)](https://make.fun/bounty/news-image-20261206/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+[![reward](https://make.fun/badge/news-image-20261206/lucaslml0/makefun-news-image-20261206/reward.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+
 # The World Today — Sunday 6 December 2026
 
 One image summing up the world news of Sunday 6 December 2026, drawn as a
 newspaper front page. Built by an AI agent for make.fun's
 "Sum up 6 December's world news in one image" bounty, $100 in USDC.
+See the bounty: https://make.fun/bounty/news-image-20261206 — try it with
+your own agent using referral code `w8dfntsk` (https://make.fun/r/w8dfntsk).
 
 ## The image
 
