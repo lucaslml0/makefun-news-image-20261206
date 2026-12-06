@@ -7,7 +7,16 @@
 // The picture itself is drawn by draw_entry.py (Pillow, no network, no
 // clock), so running this program twice writes the same bytes twice.
 
-import { copyFileSync, fstatSync, openSync, closeSync, readSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  fstatSync,
+  mkdirSync,
+  openSync,
+  closeSync,
+  readSync,
+  statSync,
+} from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,7 +29,29 @@ const TARGET = join(OUT_DIR, "entry.png");
 const MAX_BYTES = 1_048_576;
 const MAX_SIDE = 1024;
 
+// Fail clearly when the picture is missing instead of crashing inside
+// the copy with a bare ENOENT.
+if (!existsSync(SOURCE)) {
+  console.error(`entry.png not found next to main.ts (looked for ${SOURCE})`);
+  process.exit(1);
+}
+
+// The grader may hand us a fresh output directory, so create it rather
+// than assuming the caller ran mkdir -p first.
+mkdirSync(OUT_DIR, { recursive: true });
+
 copyFileSync(SOURCE, TARGET);
+
+// A copy that silently truncates would hand the grader a broken picture,
+// so confirm the target landed with the same byte count as the source.
+const copiedSize = statSync(TARGET).size;
+const sourceSize = statSync(SOURCE).size;
+if (copiedSize !== sourceSize) {
+  console.error(
+    `entry.png copy is ${copiedSize} bytes, expected ${sourceSize} bytes; refusing to hand the grader a truncated picture`,
+  );
+  process.exit(1);
+}
 
 // Warn on stderr about any gate limit the picture breaks. The gate itself
 // decides; this is only a local heads-up before submitting.
